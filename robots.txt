@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sakethreddy1238.github.io/SnapLine-Screenshot-Clipboard-History/sitemap.xml
