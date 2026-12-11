@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "SnapLine: Screenshot & Clipboard History",
+  "version": "0.2.3",
+  "description": "Screenshots, copied text and downloads hang on a rope at the top of every tab. Click to copy, drag the real file into any upload box",
+  "permissions": [
+    "storage",
+    "unlimitedStorage",
+    "downloads",
+    "tabs",
+    "offscreen",
+    "clipboardRead",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Show / hide the rope"
+  },
+  "commands": {
+    "snip": {
+      "suggested_key": {
+        "default": "Alt+Shift+S"
+      },
+      "description": "Snip an area and hang it on the rope"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
